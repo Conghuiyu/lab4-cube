@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Cube</title>
+    <style>
+        /* 页面背景，让立方体更显眼 */
+        body {
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 立方体容器：定位基准 */
+        .cube {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            transform-style: preserve-3d;
+            transform: rotateX(20deg) rotateY(30deg); /* 让立方体倾斜，看起来 3D */
+        }
+
+        /* 立方体每个面的通用样式 */
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            opacity: 0.8; /* 半透明，能看到重叠的面 */
+        }
+
+        /* 前面：蓝色渐变 */
+        .front {
+            background: linear-gradient(45deg, #4169E1, #87CEFA);
+            transform: translateZ(100px);
+        }
+
+        /* 后面：深蓝色渐变 */
+        .back {
+            background: linear-gradient(45deg, #191970, #483D8B);
+            transform: translateZ(-100px) rotateY(180deg);
+        }
+
+        /* 右面：绿色渐变 */
+        .right {
+            background: linear-gradient(45deg, #32CD32, #90EE90);
+            transform: translateX(100px) rotateY(90deg);
+        }
+
+        /* 左面：浅绿色渐变 */
+        .left {
+            background: linear-gradient(45deg, #2E8B57, #98FB98);
+            transform: translateX(-100px) rotateY(-90deg);
+        }
+
+        /* 上面：黄色渐变 */
+        .top {
+            background: linear-gradient(45deg, #FFD700, #FFFFE0);
+            transform: translateY(-100px) rotateX(90deg);
+        }
+
+        /* 下面：浅橙色渐变 */
+        .bottom {
+            background: linear-gradient(45deg, #FF8C00, #FFDEAD);
+            transform: translateY(100px) rotateX(-90deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- 立方体容器 -->
+    <div class="cube">
+        <div class="face front"></div>
+        <div class="face back"></div>
+        <div class="face right"></div>
+        <div class="face left"></div>
+        <div class="face top"></div>
+        <div class="face bottom"></div>
+    </div>
+</body>
+</html>
